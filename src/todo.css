@@ -1,0 +1,368 @@
+:root {
+  color-scheme: dark;
+  --todo-bg: #08090d;
+  --todo-panel: #101218;
+  --todo-card: #141720;
+  --todo-raised: #1b1f2a;
+  --todo-border: #292d3a;
+  --todo-text: #f5f5f7;
+  --todo-muted: #9296a5;
+  --todo-violet: #8b5cf6;
+  --todo-indigo: #6366f1;
+  --todo-green: #10b981;
+  --todo-danger: #f87171;
+  --todo-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--todo-font);
+  color: var(--todo-text);
+  background: var(--todo-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--todo-bg);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--todo-text);
+  background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.09), transparent 38rem), var(--todo-bg);
+  font-family: var(--todo-font);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+#root {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(36px, 8vh, 88px) 20px 64px;
+  border: 0;
+  text-align: left;
+}
+
+#root > div {
+  width: min(100%, 700px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid rgba(143, 150, 175, 0.11);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(20, 23, 32, 0.98), rgba(16, 18, 24, 0.99));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+#root h1 {
+  margin: 0 0 34px;
+  color: var(--todo-text);
+  font-family: var(--todo-font);
+  font-size: clamp(34px, 6vw, 46px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+#root h1::after {
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 99px;
+  background: var(--todo-violet);
+  content: "";
+}
+
+/* Input and Add control share one visual baseline and surface language. */
+#root > div > input {
+  width: calc(100% - 96px);
+  min-width: 0;
+  height: 54px;
+  padding: 0 17px;
+  border: 1px solid #303443;
+  border-radius: 13px;
+  outline: none;
+  color: var(--todo-text);
+  background: #0c0e13;
+  font: 450 15px/1.4 var(--todo-font);
+  transition: border-color 190ms ease, box-shadow 190ms ease, background-color 190ms ease;
+}
+
+#root input::placeholder {
+  color: #777c8b;
+  opacity: 1;
+}
+
+#root input:hover {
+  border-color: #414657;
+}
+
+#root input:focus-visible {
+  border-color: var(--todo-violet);
+  background: #101119;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.14), 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+#root button {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #c8cad4;
+  background: transparent;
+  font: 580 12px/1 var(--todo-font);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+#root button:hover {
+  color: #fff;
+}
+
+#root button:active {
+  transform: translateY(1px);
+}
+
+#root button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+#root > div > input + button {
+  min-width: 80px;
+  height: 54px;
+  margin-left: 10px;
+  border-color: rgba(167, 139, 250, 0.3);
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #7651dc, #6256d9);
+  box-shadow: 0 5px 16px rgba(99, 102, 241, 0.16), inset 0 1px rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+}
+
+#root > div > input + button:hover {
+  border-color: rgba(196, 181, 253, 0.48);
+  background: linear-gradient(135deg, #865ff0, #7067ec);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25), inset 0 1px rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+#root ul {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#root li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 70px;
+  padding: 12px 12px 12px 18px;
+  border: 1px solid var(--todo-border);
+  border-radius: 14px;
+  background: var(--todo-card);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1), inset 0 1px rgba(255, 255, 255, 0.018);
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+#root li:hover {
+  transform: translateY(-2px);
+  border-color: #383d4c;
+  background: #171a24;
+  box-shadow: 0 11px 24px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+#root li span {
+  min-width: 0;
+  padding: 5px 10px 5px 0;
+  overflow-wrap: anywhere;
+  color: #f0f0f4;
+  font-size: 18px;
+  font-weight: 520;
+  line-height: 1.5;
+  letter-spacing: -0.018em;
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+#root li span[style*="line-through"] {
+  color: var(--todo-muted);
+  opacity: 0.72;
+  text-decoration-color: #747989;
+  text-decoration-thickness: 1px;
+}
+
+/* Compact text-led danger action. */
+#root li button:first-of-type {
+  min-height: 34px;
+  padding: 0 10px;
+  border-color: transparent;
+  color: #a6a9b5;
+  background: transparent;
+}
+
+#root li button:first-of-type:hover {
+  border-color: rgba(248, 113, 113, 0.2);
+  color: #ff9292;
+  background: rgba(248, 113, 113, 0.08);
+}
+
+/* Completion remains an ordinary button for the existing click handler. */
+#root li button:last-of-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-color: rgba(139, 92, 246, 0.18);
+  color: #c0b2ff;
+  background: rgba(139, 92, 246, 0.07);
+}
+
+#root li button:last-of-type::before {
+  display: inline-grid;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  content: "";
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#root li button:last-of-type:hover {
+  border-color: rgba(167, 139, 250, 0.36);
+  color: #e2d9ff;
+  background: rgba(139, 92, 246, 0.13);
+}
+
+#root li button:last-of-type:hover::before {
+  box-shadow: inset 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+#root li:has(span[style*="line-through"]) button:last-of-type {
+  border-color: rgba(16, 185, 129, 0.2);
+  color: #68d9b0;
+  background: rgba(16, 185, 129, 0.075);
+}
+
+#root li:has(span[style*="line-through"]) button:last-of-type::before {
+  border-color: var(--todo-green);
+  background: var(--todo-green);
+  box-shadow: inset 0 0 0 3px #14251f;
+}
+
+#root li:has(span[style*="line-through"]):hover button:last-of-type {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* The last direct button is the existing Mark All action. */
+#root > div > button:last-child {
+  min-height: 42px;
+  margin-top: 20px;
+  padding: 0 15px;
+  border-color: rgba(16, 185, 129, 0.2);
+  color: #6edbb5;
+  background: rgba(16, 185, 129, 0.065);
+}
+
+#root > div > button:last-child:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #a2f0d2;
+  background: rgba(16, 185, 129, 0.12);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.08);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 560px) {
+  #root {
+    padding: 24px 12px 40px;
+  }
+
+  #root > div {
+    padding: 24px 16px;
+    border-radius: 18px;
+  }
+
+  #root h1 {
+    margin-bottom: 27px;
+  }
+
+  #root > div > input {
+    width: calc(100% - 80px);
+    height: 50px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+
+  #root > div > input + button {
+    min-width: 68px;
+    height: 50px;
+    margin-left: 7px;
+  }
+
+  #root li {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px;
+    padding: 11px 8px 11px 12px;
+  }
+
+  #root li span {
+    font-size: 16px;
+  }
+
+  #root li button:first-of-type,
+  #root li button:last-of-type {
+    min-height: 32px;
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  #root > div > input {
+    width: calc(100% - 70px);
+  }
+
+  #root > div > input + button {
+    min-width: 62px;
+    margin-left: 4px;
+  }
+
+  #root li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #root li span {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
